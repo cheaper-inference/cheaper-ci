@@ -1,0 +1,68 @@
+name: Cheaper CI
+description: Analyze GitHub Actions pull request runs and write a local HTML report.
+inputs:
+  workflow:
+    description: Workflow filename in .github/workflows
+    required: false
+    default: ci.yml
+  limit:
+    description: Number of recent completed runs to sample (1 to 200)
+    required: false
+    default: '50'
+outputs:
+  report:
+    description: Path to the HTML report on this runner
+    value: ${{ steps.audit.outputs.report }}
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+      with:
+        node-version: '22'
+        package-manager-cache: false
+    - name: Install Cheaper CI dependencies
+      shell: bash
+      run: |
+        cd "$GITHUB_ACTION_PATH"
+        npm ci --ignore-scripts --no-audit --no-fund
+    - name: Audit recent workflow runs
+      id: audit
+      shell: bash
+      env:
+        GH_TOKEN: ${{ github.token }}
+        WORKFLOW: ${{ inputs.workflow }}
+        LIMIT: ${{ inputs.limit }}
+      run: |
+        set -euo pipefail
+        cd "$GITHUB_ACTION_PATH"
+        if [[ ! "$WORKFLOW" =~ ^[a-zA-Z0-9_.][a-zA-Z0-9_.-]*\.ya?ml$ || ! "$LIMIT" =~ ^([1-9][0-9]?|1[0-9]{2}|200)$ ]]; then
+          echo "::error::Expected a .yml or .yaml filename and a limit from 1 to 200."
+          exit 1
+        fi
+        if ! command -v gh >/dev/null; then
+          echo "::error::Cheaper CI requires GitHub CLI (gh) on the runner."
+          exit 1
+        fi
+        # Never copy job names, logs or arbitrary workflow content into the step summary.
+        umask 077
+        if ! node "$GITHUB_ACTION_PATH/bin/cheaper-ci.js" audit --repo "$GITHUB_REPOSITORY" \
+          --workflow "$WORKFLOW" --limit "$LIMIT" --html "$RUNNER_TEMP/cheaper-ci.html" --json 2>/dev/null |
+          node --input-type=module -e '
+            import { readFileSync } from "node:fs";
+            let stats;
+            try { stats = JSON.parse(readFileSync(0, "utf8")).stats; } catch { process.exit(1); }
+            if (!Number.isSafeInteger(stats?.count)) process.exit(1);
+            const show = n => Number.isFinite(n) && n >= 0 ? String(n) : "—";
+            console.log("## Cheaper CI\n\n| Metric | Value |\n| --- | ---: |");
+            for (const [label, n] of [
+              ["Runs", stats.count], ["Successful", stats.successes], ["Cancelled", stats.cancelled],
+              ["Median successful run (seconds)", stats.medianSeconds],
+              ["P90 successful run (seconds)", stats.p90Seconds],
+              ["Total runner time (seconds)", stats.runnerSeconds]
+            ]) console.log("| " + label + " | " + show(n) + " |");
+          ' >> "$GITHUB_STEP_SUMMARY"; then
+          echo "::error::Audit failed. Check the workflow filename and Actions and Contents read permissions."
+          exit 1
+        fi
+        test -s "$RUNNER_TEMP/cheaper-ci.html"
+        printf 'report=%s\n' "$RUNNER_TEMP/cheaper-ci.html" >> "$GITHUB_OUTPUT"

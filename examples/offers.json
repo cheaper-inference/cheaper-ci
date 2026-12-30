@@ -1,0 +1,4 @@
+[
+  {"provider":"Example standard","label":"ubuntu-latest","perMinute":0.006,"roundSeconds":60,"speed":1,"queueSeconds":12},
+  {"provider":"Example fast","label":"ubuntu-24.04","perMinute":0.01,"roundSeconds":60,"speed":1.5,"queueSeconds":5}
+]

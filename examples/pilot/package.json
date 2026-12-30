@@ -1,0 +1,6 @@
+{
+  "name": "cheaper-ci-private-pilot",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": { "test": "node check.cjs" }
+}

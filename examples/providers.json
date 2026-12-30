@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "policy": "cheapest",
+  "deadlineSeconds": 240,
+  "maxEstimatedUsd": 0.05,
+  "providers": [
+    {
+      "id": "spare-server",
+      "driver": "docker",
+      "sshHost": "example-ci-host",
+      "slots": 2,
+      "perMinute": 0.003,
+      "roundSeconds": 60,
+      "speed": 1,
+      "queueSeconds": 18,
+      "startupSeconds": 2
+    },
+    {
+      "id": "standard",
+      "driver": "e2b",
+      "template": "ci-node",
+      "slots": 2,
+      "perMinute": 0.01,
+      "roundSeconds": 1,
+      "speed": 1.5,
+      "queueSeconds": 8,
+      "startupSeconds": 6
+    },
+    {
+      "id": "accelerated",
+      "driver": "modal",
+      "slots": 1,
+      "perMinute": 0.017,
+      "roundSeconds": 1,
+      "speed": 2,
+      "queueSeconds": 1,
+      "startupSeconds": 4
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "success": true,
+  "testResults": [
+    {"name": "test/cart.test.js", "status": "passed", "startTime": 0, "endTime": 62000},
+    {"name": "test/checkout.test.js", "status": "passed", "startTime": 62000, "endTime": 94000},
+    {"name": "test/search.test.js", "status": "passed", "startTime": 94000, "endTime": 108000}
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "files": ["test/cart.test.js","test/checkout.test.js","test/search.test.js"],
+  "changed": ["assets/cart.svg"],
+  "coverage": {
+    "byTest": {
+      "test/cart.test.js": ["src/cart.js", "assets/cart.svg"],
+      "test/checkout.test.js": ["src/cart.js", "src/checkout.js", "assets/cart.svg"],
+      "test/search.test.js": ["src/search.js"]
+    },
+    "alwaysFull": ["scripts/setup.sh"]
+  }
+}

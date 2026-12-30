@@ -1,0 +1,13 @@
+node_modules/
+coverage/
+.DS_Store
+*.tgz
+*.html
+*.patch
+baseline.json
+followup.json
+.cheaper-ci/
+.env*
+output/
+.playwright-cli/
+scaleset/cheaper-ci-scaleset

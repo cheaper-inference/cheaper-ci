@@ -1,0 +1,47 @@
+{
+  "name": "cheaper-ci",
+  "version": "0.4.0",
+  "description": "Run CI on local hardware and route overflow by estimated cost, speed and available capacity.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/fab-keak/cheaper-ci.git"
+  },
+  "type": "module",
+  "bin": {
+    "cheaper-ci": "bin/cheaper-ci.js"
+  },
+  "files": [
+    "bin",
+    "src",
+    "examples",
+    "README.md",
+    "LICENSE",
+    "routing",
+    "RUNNERS.md",
+    "EXECUTION.md",
+    "scaleset/*.go",
+    "scaleset/go.mod",
+    "scaleset/go.sum",
+    "scaleset/README.md",
+    "PROVIDERS.md",
+    "E2B.md",
+    "DOCKER.md"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "node --test",
+    "demo": "node bin/cheaper-ci.js demo --html report.html",
+    "standalone": "node bin/cheaper-ci.js run --root examples/standalone --slots 2 --state .cheaper-ci/standalone-demo",
+    "route": "node bin/cheaper-ci.js route --providers examples/providers.json --duration 300"
+  },
+  "dependencies": {
+    "yaml": "2.9.1"
+  },
+  "optionalDependencies": {
+    "e2b": "2.68.0",
+    "modal": "0.12.1"
+  }
+}

@@ -1,0 +1,8 @@
+[
+  {"path":"test/cart.test.js","seconds":62},
+  {"path":"test/checkout.test.js","seconds":32},
+  {"path":"test/discount.test.js","seconds":23},
+  {"path":"test/search.test.js","seconds":14},
+  {"path":"test/product.test.js","seconds":7},
+  {"path":"test/login.test.js","seconds":3}
+]

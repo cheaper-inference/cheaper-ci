@@ -1,0 +1,62 @@
+name: Cheaper CI routing
+description: Select a ready single-job local worker or a configured cloud label.
+inputs:
+  runners-read:
+    description: Optional private repository token with Administration read access
+    required: false
+  pool:
+    description: Local OS and architecture
+    default: linux-x64
+  key:
+    description: Unique key matching the routing job name
+    default: test
+  default:
+    description: Cloud runner label when no configured offer is available
+    default: ubuntu-latest
+  wait:
+    description: Seconds to wait for a matching worker
+    default: '20'
+  offers:
+    description: JSON list of compatible, pre-enabled cloud offers
+    default: '[]'
+  duration:
+    description: Expected reference duration in seconds
+    default: '300'
+  deadline:
+    description: Optional estimated maximum cloud completion time in seconds
+    required: false
+  markup:
+    description: Modeled markup percentage
+    default: '0'
+outputs:
+  attempt:
+    description: Workflow attempt for which the label was selected
+    value: ${{ steps.route.outputs.attempt }}
+  runner:
+    description: Label for exactly one downstream job
+    value: ${{ steps.route.outputs.runner }}
+  local:
+    description: Whether a local worker was ready
+    value: ${{ steps.route.outputs.local }}
+  reason:
+    description: Route decision reason
+    value: ${{ steps.route.outputs.reason }}
+  estimated_usd:
+    description: Estimated cloud price including any modeled markup
+    value: ${{ steps.route.outputs.estimated_usd }}
+runs:
+  using: composite
+  steps:
+    - id: route
+      shell: bash
+      env:
+        CCI_RUNNERS_READ: ${{ inputs.runners-read }}
+        CCI_POOL: ${{ inputs.pool }}
+        CCI_KEY: ${{ inputs.key }}
+        CCI_DEFAULT: ${{ inputs.default }}
+        CCI_WAIT: ${{ inputs.wait }}
+        CCI_OFFERS: ${{ inputs.offers }}
+        CCI_DURATION: ${{ inputs.duration }}
+        CCI_DEADLINE: ${{ inputs.deadline }}
+        CCI_MARKUP: ${{ inputs.markup }}
+      run: node "$GITHUB_ACTION_PATH/index.js"
