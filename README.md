@@ -6,12 +6,12 @@ Use a local command, an npm test script or a small YAML plan. Cheaper CI schedul
 
 ## Get started
 
-[Download v0.4.0](https://github.com/fab-keak/cheaper-ci/releases/tag/v0.4.0) · [Interactive routing demo](https://github.com/fab-keak/cheaper-ci/releases/download/v0.4.0/cheaper-ci-0.4.0-routing.html) · [MIT license](LICENSE)
+[Download v0.4.0](https://github.com/cheaper-inference/cheaper-ci/releases/tag/v0.4.0) · [Interactive routing demo](https://github.com/cheaper-inference/cheaper-ci/releases/download/v0.4.0/cheaper-ci-0.4.0-routing.html) · [MIT license](LICENSE)
 
 On Linux or macOS with Node.js 22+, install the CLI from the GitHub release. In a trusted project with a `cheaper-ci.yml` plan or an npm test script, preview the jobs before running them.
 
 ```sh
-npm install -g https://github.com/fab-keak/cheaper-ci/releases/download/v0.4.0/cheaper-ci-0.4.0.tgz
+npm install -g https://github.com/cheaper-inference/cheaper-ci/releases/download/v0.4.0/cheaper-ci-0.4.0.tgz
 cheaper-ci run --dry-run
 cheaper-ci run
 ```
@@ -19,7 +19,7 @@ cheaper-ci run
 To try it without installing a global command, clone the project and run the sample.
 
 ```sh
-git clone https://github.com/fab-keak/cheaper-ci.git
+git clone https://github.com/cheaper-inference/cheaper-ci.git
 cd cheaper-ci
 npm ci --ignore-scripts --omit=optional
 npm run standalone
@@ -168,7 +168,7 @@ jobs:
   audit:
     runs-on: ubuntu-latest
     steps:
-      - uses: fab-keak/cheaper-ci@v0.4.0
+      - uses: cheaper-inference/cheaper-ci@v0.4.0
         id: audit
         with:
           workflow: ci.yml

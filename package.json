@@ -5,7 +5,7 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/fab-keak/cheaper-ci.git"
+    "url": "git+https://github.com/cheaper-inference/cheaper-ci.git"
   },
   "type": "module",
   "bin": {
